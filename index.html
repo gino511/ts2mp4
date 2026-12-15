@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="轉MP4" />
+    <meta name="application-name" content="轉MP4" />
+    <meta name="theme-color" content="#d9480f" />
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+    <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+    <title>轉MP4</title>
+    <style>
+      :root {
+        --bg: #eceeed;
+        --card: #ffffff;
+        --ink: #17181a;
+        --muted: #5c6066;
+        --line: #d8dadb;
+        --accent: #d9480f;
+        --accent-ink: #ffffff;
+        --accent-soft: #fdeee6;
+        --ok: #1e7e46;
+        --err: #c92a2a;
+        --track: #e3e5e6;
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101214;
+          --card: #1a1d20;
+          --ink: #f1f2f3;
+          --muted: #a4a9ae;
+          --line: #2c3034;
+          --accent: #f76707;
+          --accent-soft: #33200f;
+          --ok: #51cf8a;
+          --err: #ff8787;
+          --track: #2c3034;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-text-size-adjust: 100%;
+      }
+      main { max-width: 920px; margin: 0 auto; padding: 20px 16px 40px; }
+      h1 { font-size: 1.45rem; line-height: 1.3; margin: 4px 0 6px; letter-spacing: .01em; }
+      .lede { color: var(--muted); margin: 0 0 16px; font-size: .98rem; }
+      .lede strong { color: var(--ink); }
+
+      .note {
+        background: var(--accent-soft);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        font-size: .92rem;
+        margin-bottom: 16px;
+      }
+      .note p { margin: 0; }
+      .note p + p { margin-top: 6px; color: var(--muted); }
+
+      .drop {
+        display: block;
+        width: 100%;
+        border: 2px dashed var(--muted);
+        border-radius: var(--radius);
+        background: var(--card);
+        padding: 30px 18px;
+        text-align: center;
+        cursor: pointer;
+        color: var(--ink);
+        font: inherit;
+        transition: border-color .15s, background .15s;
+      }
+      .drop:hover, .drop:focus-visible { border-color: var(--accent); outline: none; }
+      .drop.dragging { border-color: var(--accent); background: var(--accent-soft); }
+      .drop .big { font-size: 1.12rem; font-weight: 700; display: block; }
+      .drop .small { color: var(--muted); font-size: .9rem; display: block; margin-top: 6px; }
+      .drop svg { display: block; margin: 0 auto 10px; color: var(--accent); }
+      input[type="file"] { display: none; }
+
+      .controls {
+        display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center;
+        margin: 16px 0 4px;
+      }
+      .controls .label { font-size: .9rem; color: var(--muted); }
+      .seg { display: inline-flex; background: var(--track); border-radius: 999px; padding: 3px; }
+      .seg button {
+        border: 0; background: transparent; color: var(--muted); font: inherit;
+        font-size: .92rem; padding: 7px 16px; border-radius: 999px; cursor: pointer; min-height: 38px;
+      }
+      .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+      .spacer { flex: 1; }
+      .ghost {
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        font: inherit; font-size: .92rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 40px;
+      }
+      .ghost:disabled { opacity: .45; cursor: default; }
+      .engine { font-size: .88rem; color: var(--muted); margin: 10px 2px 0; min-height: 1.4em; }
+      .engine .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 6px; vertical-align: 1px; }
+      .engine.ready .dot { background: var(--ok); }
+      .engine.busy .dot { background: var(--accent); }
+      .engine.failed { color: var(--err); }
+      .engine.failed .dot { background: var(--err); }
+
+      .queue { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+      @media (min-width: 720px) { .queue { grid-template-columns: 1fr 1fr; } }
+      .empty { color: var(--muted); text-align: center; padding: 26px 10px 6px; font-size: .95rem; }
+
+      .item {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      }
+      .item .name {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: .92rem; font-weight: 600; word-break: break-all; margin: 0;
+      }
+      .item .meta { color: var(--muted); font-size: .86rem; margin: 2px 0 0; }
+      .status { font-size: .92rem; margin: 0; }
+      .status.ok { color: var(--ok); font-weight: 600; }
+      .status.err { color: var(--err); }
+      .bar { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; display: none; }
+      .bar.on { display: block; }
+      .bar i { display: block; height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
+      .bar.indeterminate i { width: 35%; animation: slide 1.2s ease-in-out infinite alternate; }
+      @keyframes slide { from { margin-left: 0; } to { margin-left: 65%; } }
+      @media (prefers-reduced-motion: reduce) { .bar.indeterminate i { animation: none; } .bar i { transition: none; } }
+
+      .item video { width: 100%; border-radius: 10px; background: #000; display: block; max-height: 320px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        border: 0; border-radius: 999px; font: inherit; font-size: .95rem; font-weight: 700;
+        padding: 10px 18px; min-height: 44px; cursor: pointer; text-decoration: none;
+        background: var(--accent); color: var(--accent-ink);
+      }
+      .btn.secondary { background: var(--track); color: var(--ink); font-weight: 600; }
+      .btn.danger { background: transparent; color: var(--err); border: 1px solid var(--line); font-weight: 600; }
+      .details { font-size: .8rem; color: var(--muted); }
+      .details summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+      .details pre {
+        white-space: pre-wrap; word-break: break-all; background: var(--bg);
+        border-radius: 8px; padding: 8px; max-height: 160px; overflow: auto;
+        font-family: ui-monospace, Menlo, monospace; font-size: .72rem;
+      }
+
+      .tips { margin-top: 26px; color: var(--muted); font-size: .9rem; }
+      .tips h2 { font-size: 1rem; color: var(--ink); margin: 0 0 8px; }
+      .tips ul { margin: 0; padding-left: 1.25em; }
+      .tips li + li { margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>行車記錄器 .TS 轉 MP4</h1>
+      <p class="lede">把 HP 行車記錄器的影片轉成 <strong>iPhone 能直接播放、存進相簿的 MP4</strong>。檔案只在這台裝置上處理，<strong>不會上傳</strong>到任何伺服器。</p>
+
+      <div class="note">
+        <p>HP F435x 錄的是 <strong>MPEG-2</strong> 影像，iPhone 不支援這種編碼，光換副檔名或換容器也播不了，所以這裡會把影像<strong>重新編碼成 H.264</strong>、聲音轉成 AAC。重新編碼比單純轉容器慢，影片越長等越久，轉檔時請讓這個頁面保持開啟。</p>
+        <p>如果來源本來就是 H.264／AAC（例如其他型號的 .MOV、.MP4），會自動改用快速複製，幾秒就好。</p>
+      </div>
+
+      <button type="button" class="drop" id="drop">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect>
+          <path d="M7 5v14M17 5v14M2.5 9.5H7M2.5 14.5H7M17 9.5h4.5M17 14.5h4.5"></path>
+        </svg>
+        <span class="big">點這裡選影片，或把檔案拖進來</span>
+        <span class="small">支援 .TS、.AVI、.MOV、.MKV、.MP4，可一次選多個，選好自動開始轉</span>
+      </button>
+      <input type="file" id="picker" multiple accept=".ts,.avi,.mov,.mkv,.mp4,.m4v,.wmv,.flv,.mpg,.mpeg,video/*" />
+
+      <div class="controls">
+        <span class="label" id="speedLabel">轉換速度</span>
+        <div class="seg" role="group" aria-labelledby="speedLabel">
+          <button type="button" id="speedFast" aria-pressed="true">快速</button>
+          <button type="button" id="speedQuality" aria-pressed="false">畫質優先</button>
+        </div>
+        <span class="spacer"></span>
+        <button type="button" class="ghost" id="clearDone" disabled>清除已完成</button>
+      </div>
+      <p class="engine" id="engine"><span class="dot"></span><span id="engineText">轉檔引擎會在選好第一個檔案時載入（約 31 MB，只下載程式，不上傳你的影片）</span></p>
+
+      <div class="queue" id="queue"></div>
+      <p class="empty" id="empty">還沒有加入影片。</p>
+
+      <section class="tips">
+        <h2>使用提醒</h2>
+        <ul>
+          <li>轉好後點「下載 MP4」；在 iPhone 上也可以點「分享／儲存」，選「儲存影片」存進相簿。</li>
+          <li>單一檔案建議不要超過約 400 MB，太大的檔案在手機瀏覽器裡可能因記憶體不足失敗，可以先在記錄器上切短一點。</li>
+          <li>轉檔中不要切換到其他 App 太久或鎖定螢幕，瀏覽器可能會暫停處理。</li>
+          <li>「快速」檔案會稍大一點、畫質略低；要留存證據畫面時選「畫質優先」。</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="data:application/javascript;base64,IWZ1bmN0aW9uKGUsdCl7Im9iamVjdCI9PXR5cGVvZiBleHBvcnRzJiYib2JqZWN0Ij09dHlwZW9mIG1vZHVsZT9tb2R1bGUuZXhwb3J0cz10KCk6ImZ1bmN0aW9uIj09dHlwZW9mIGRlZmluZSYmZGVmaW5lLmFtZD9kZWZpbmUoW10sdCk6Im9iamVjdCI9PXR5cGVvZiBleHBvcnRzP2V4cG9ydHMuRkZtcGVnV0FTTT10KCk6ZS5GRm1wZWdXQVNNPXQoKX0oc2VsZiwoKCk9PigoKT0+eyJ1c2Ugc3RyaWN0Ijt2YXIgZT17bTp7fSxkOih0LHMpPT57Zm9yKHZhciByIGluIHMpZS5vKHMscikmJiFlLm8odCxyKSYmT2JqZWN0LmRlZmluZVByb3BlcnR5KHQscix7ZW51bWVyYWJsZTohMCxnZXQ6c1tyXX0pfSx1OmU9PmUrIi5mZm1wZWcuanMifTtlLmc9ZnVuY3Rpb24oKXtpZigib2JqZWN0Ij09dHlwZW9mIGdsb2JhbFRoaXMpcmV0dXJuIGdsb2JhbFRoaXM7dHJ5e3JldHVybiB0aGlzfHxuZXcgRnVuY3Rpb24oInJldHVybiB0aGlzIikoKX1jYXRjaChlKXtpZigib2JqZWN0Ij09dHlwZW9mIHdpbmRvdylyZXR1cm4gd2luZG93fX0oKSxlLm89KGUsdCk9Pk9iamVjdC5wcm90b3R5cGUuaGFzT3duUHJvcGVydHkuY2FsbChlLHQpLGUucj1lPT57InVuZGVmaW5lZCIhPXR5cGVvZiBTeW1ib2wmJlN5bWJvbC50b1N0cmluZ1RhZyYmT2JqZWN0LmRlZmluZVByb3BlcnR5KGUsU3ltYm9sLnRvU3RyaW5nVGFnLHt2YWx1ZToiTW9kdWxlIn0pLE9iamVjdC5kZWZpbmVQcm9wZXJ0eShlLCJfX2VzTW9kdWxlIix7dmFsdWU6ITB9KX0sKCgpPT57dmFyIHQ7ZS5nLmltcG9ydFNjcmlwdHMmJih0PWUuZy5sb2NhdGlvbisiIik7dmFyIHM9ZS5nLmRvY3VtZW50O2lmKCF0JiZzJiYocy5jdXJyZW50U2NyaXB0JiYodD1zLmN1cnJlbnRTY3JpcHQuc3JjKSwhdCkpe3ZhciByPXMuZ2V0RWxlbWVudHNCeVRhZ05hbWUoInNjcmlwdCIpO2lmKHIubGVuZ3RoKWZvcih2YXIgYT1yLmxlbmd0aC0xO2E+LTEmJiF0Oyl0PXJbYS0tXS5zcmN9aWYoIXQpdGhyb3cgbmV3IEVycm9yKCJBdXRvbWF0aWMgcHVibGljUGF0aCBpcyBub3Qgc3VwcG9ydGVkIGluIHRoaXMgYnJvd3NlciIpO3Q9dC5yZXBsYWNlKC8jLiokLywiIikucmVwbGFjZSgvXD8uKiQvLCIiKS5yZXBsYWNlKC9cL1teXC9dKyQvLCIvIiksZS5wPXR9KSgpLGUuYj1kb2N1bWVudC5iYXNlVVJJfHxzZWxmLmxvY2F0aW9uLmhyZWY7dmFyIHQscz17fTtlLnIocyksZS5kKHMse0ZGbXBlZzooKT0+aX0pLGZ1bmN0aW9uKGUpe2UuTE9BRD0iTE9BRCIsZS5FWEVDPSJFWEVDIixlLldSSVRFX0ZJTEU9IldSSVRFX0ZJTEUiLGUuUkVBRF9GSUxFPSJSRUFEX0ZJTEUiLGUuREVMRVRFX0ZJTEU9IkRFTEVURV9GSUxFIixlLlJFTkFNRT0iUkVOQU1FIixlLkNSRUFURV9ESVI9IkNSRUFURV9ESVIiLGUuTElTVF9ESVI9IkxJU1RfRElSIixlLkRFTEVURV9ESVI9IkRFTEVURV9ESVIiLGUuRVJST1I9IkVSUk9SIixlLkRPV05MT0FEPSJET1dOTE9BRCIsZS5QUk9HUkVTUz0iUFJPR1JFU1MiLGUuTE9HPSJMT0ciLGUuTU9VTlQ9Ik1PVU5UIixlLlVOTU9VTlQ9IlVOTU9VTlQifSh0fHwodD17fSkpO2NvbnN0IHI9KCgpPT57bGV0IGU9MDtyZXR1cm4oKT0+ZSsrfSkoKSxhPShuZXcgRXJyb3IoInVua25vd24gbWVzc2FnZSB0eXBlIiksbmV3IEVycm9yKCJmZm1wZWcgaXMgbm90IGxvYWRlZCwgY2FsbCBgYXdhaXQgZmZtcGVnLmxvYWQoKWAgZmlyc3QiKSksbz1uZXcgRXJyb3IoImNhbGxlZCBGRm1wZWcudGVybWluYXRlKCkiKTtuZXcgRXJyb3IoImZhaWxlZCB0byBpbXBvcnQgZmZtcGVnLWNvcmUuanMiKTtjbGFzcyBpeyNlPW51bGw7I3Q9e307I3M9e307I3I9W107I2E9W107bG9hZGVkPSExOyNvPSgpPT57dGhpcy4jZSYmKHRoaXMuI2Uub25tZXNzYWdlPSh7ZGF0YTp7aWQ6ZSx0eXBlOnMsZGF0YTpyfX0pPT57c3dpdGNoKHMpe2Nhc2UgdC5MT0FEOnRoaXMubG9hZGVkPSEwLHRoaXMuI3RbZV0ocik7YnJlYWs7Y2FzZSB0Lk1PVU5UOmNhc2UgdC5VTk1PVU5UOmNhc2UgdC5FWEVDOmNhc2UgdC5XUklURV9GSUxFOmNhc2UgdC5SRUFEX0ZJTEU6Y2FzZSB0LkRFTEVURV9GSUxFOmNhc2UgdC5SRU5BTUU6Y2FzZSB0LkNSRUFURV9ESVI6Y2FzZSB0LkxJU1RfRElSOmNhc2UgdC5ERUxFVEVfRElSOnRoaXMuI3RbZV0ocik7YnJlYWs7Y2FzZSB0LkxPRzp0aGlzLiNyLmZvckVhY2goKGU9PmUocikpKTticmVhaztjYXNlIHQuUFJPR1JFU1M6dGhpcy4jYS5mb3JFYWNoKChlPT5lKHIpKSk7YnJlYWs7Y2FzZSB0LkVSUk9SOnRoaXMuI3NbZV0ocil9ZGVsZXRlIHRoaXMuI3RbZV0sZGVsZXRlIHRoaXMuI3NbZV19KX07I2k9KHt0eXBlOmUsZGF0YTp0fSxzPVtdLG8pPT50aGlzLiNlP25ldyBQcm9taXNlKCgoYSxpKT0+e2NvbnN0IG49cigpO3RoaXMuI2UmJnRoaXMuI2UucG9zdE1lc3NhZ2Uoe2lkOm4sdHlwZTplLGRhdGE6dH0scyksdGhpcy4jdFtuXT1hLHRoaXMuI3Nbbl09aSxvPy5hZGRFdmVudExpc3RlbmVyKCJhYm9ydCIsKCgpPT57aShuZXcgRE9NRXhjZXB0aW9uKGBNZXNzYWdlICMgJHtufSB3YXMgYWJvcnRlZGAsIkFib3J0RXJyb3IiKSl9KSx7b25jZTohMH0pfSkpOlByb21pc2UucmVqZWN0KGEpO29uKGUsdCl7ImxvZyI9PT1lP3RoaXMuI3IucHVzaCh0KToicHJvZ3Jlc3MiPT09ZSYmdGhpcy4jYS5wdXNoKHQpfW9mZihlLHQpeyJsb2ciPT09ZT90aGlzLiNyPXRoaXMuI3IuZmlsdGVyKChlPT5lIT09dCkpOiJwcm9ncmVzcyI9PT1lJiYodGhpcy4jYT10aGlzLiNhLmZpbHRlcigoZT0+ZSE9PXQpKSl9bG9hZD0oe2NsYXNzV29ya2VyVVJMOnMsLi4ucn09e30se3NpZ25hbDphfT17fSk9Pih0aGlzLiNlfHwodGhpcy4jZT1zP25ldyBXb3JrZXIobmV3IFVSTChzLCJmaWxlOi8vL2hvbWUvamVyb21ld3UvZmZtcGVnLndhc20vcGFja2FnZXMvZmZtcGVnL2Rpc3QvZXNtL2NsYXNzZXMuanMiKSx7dHlwZToibW9kdWxlIn0pOm5ldyBXb3JrZXIobmV3IFVSTChlLnArZS51KDgxNCksZS5iKSx7dHlwZTp2b2lkIDB9KSx0aGlzLiNvKCkpLHRoaXMuI2koe3R5cGU6dC5MT0FELGRhdGE6cn0sdm9pZCAwLGEpKTtleGVjPShlLHM9LTEse3NpZ25hbDpyfT17fSk9PnRoaXMuI2koe3R5cGU6dC5FWEVDLGRhdGE6e2FyZ3M6ZSx0aW1lb3V0OnN9fSx2b2lkIDAscik7dGVybWluYXRlPSgpPT57Y29uc3QgZT1PYmplY3Qua2V5cyh0aGlzLiNzKTtmb3IoY29uc3QgdCBvZiBlKXRoaXMuI3NbdF0obyksZGVsZXRlIHRoaXMuI3NbdF0sZGVsZXRlIHRoaXMuI3RbdF07dGhpcy4jZSYmKHRoaXMuI2UudGVybWluYXRlKCksdGhpcy4jZT1udWxsLHRoaXMubG9hZGVkPSExKX07d3JpdGVGaWxlPShlLHMse3NpZ25hbDpyfT17fSk9Pntjb25zdCBhPVtdO3JldHVybiBzIGluc3RhbmNlb2YgVWludDhBcnJheSYmYS5wdXNoKHMuYnVmZmVyKSx0aGlzLiNpKHt0eXBlOnQuV1JJVEVfRklMRSxkYXRhOntwYXRoOmUsZGF0YTpzfX0sYSxyKX07bW91bnQ9KGUscyxyKT0+dGhpcy4jaSh7dHlwZTp0Lk1PVU5ULGRhdGE6e2ZzVHlwZTplLG9wdGlvbnM6cyxtb3VudFBvaW50OnJ9fSxbXSk7dW5tb3VudD1lPT50aGlzLiNpKHt0eXBlOnQuVU5NT1VOVCxkYXRhOnttb3VudFBvaW50OmV9fSxbXSk7cmVhZEZpbGU9KGUscz0iYmluYXJ5Iix7c2lnbmFsOnJ9PXt9KT0+dGhpcy4jaSh7dHlwZTp0LlJFQURfRklMRSxkYXRhOntwYXRoOmUsZW5jb2Rpbmc6c319LHZvaWQgMCxyKTtkZWxldGVGaWxlPShlLHtzaWduYWw6c309e30pPT50aGlzLiNpKHt0eXBlOnQuREVMRVRFX0ZJTEUsZGF0YTp7cGF0aDplfX0sdm9pZCAwLHMpO3JlbmFtZT0oZSxzLHtzaWduYWw6cn09e30pPT50aGlzLiNpKHt0eXBlOnQuUkVOQU1FLGRhdGE6e29sZFBhdGg6ZSxuZXdQYXRoOnN9fSx2b2lkIDAscik7Y3JlYXRlRGlyPShlLHtzaWduYWw6c309e30pPT50aGlzLiNpKHt0eXBlOnQuQ1JFQVRFX0RJUixkYXRhOntwYXRoOmV9fSx2b2lkIDAscyk7bGlzdERpcj0oZSx7c2lnbmFsOnN9PXt9KT0+dGhpcy4jaSh7dHlwZTp0LkxJU1RfRElSLGRhdGE6e3BhdGg6ZX19LHZvaWQgMCxzKTtkZWxldGVEaXI9KGUse3NpZ25hbDpzfT17fSk9PnRoaXMuI2koe3R5cGU6dC5ERUxFVEVfRElSLGRhdGE6e3BhdGg6ZX19LHZvaWQgMCxzKX1yZXR1cm4gc30pKCkpKTsKLy8jIHNvdXJjZU1hcHBpbmdVUkw9ZmZtcGVnLmpzLm1hcA=="></script>
+    <script>
+      (function () {
+        'use strict';
+
+        var CORE_BASE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+
+        var dropEl = document.getElementById('drop');
+        var pickerEl = document.getElementById('picker');
+        var queueEl = document.getElementById('queue');
+        var emptyEl = document.getElementById('empty');
+        var engineEl = document.getElementById('engine');
+        var engineTextEl = document.getElementById('engineText');
+        var clearDoneBtn = document.getElementById('clearDone');
+        var speedFastBtn = document.getElementById('speedFast');
+        var speedQualityBtn = document.getElementById('speedQuality');
+
+        var speed = 'fast'; // 'fast' | 'quality'
+        var items = [];
+        var nextId = 1;
+        var ffmpeg = null;
+        var ffmpegLoading = null;
+        var processing = false;
+        var activeItem = null;
+
+        function setEngine(state, text) {
+          engineEl.className = 'engine' + (state ? ' ' + state : '');
+          engineTextEl.textContent = text;
+        }
+
+        function fmtSize(bytes) {
+          if (bytes < 1024) return bytes + ' B';
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+          if (bytes < 1024 * 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+          return (bytes / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+        }
+
+        function fmtClock(sec) {
+          sec = Math.max(0, Math.round(sec));
+          var m = Math.floor(sec / 60);
+          var s = sec % 60;
+          if (m >= 60) {
+            var h = Math.floor(m / 60);
+            return h + ' 小時 ' + (m % 60) + ' 分';
+          }
+          return m > 0 ? m + ' 分 ' + s + ' 秒' : s + ' 秒';
+        }
+
+        function outputName(name) {
+          var base = name.replace(/\.[^.]+$/, '');
+          if (/\.mp4$/i.test(name)) base += '-h264';
+          return base + '.mp4';
+        }
+
+        function extOf(name) {
+          var m = /\.([^.]+)$/.exec(name);
+          return m ? m[1].toLowerCase() : 'ts';
+        }
+
+        // ---------- engine ----------
+        function loadEngine() {
+          if (ffmpeg && ffmpeg.loaded) return Promise.resolve(ffmpeg);
+          if (ffmpegLoading) return ffmpegLoading;
+          if (!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg) {
+            return Promise.reject(new Error('轉檔引擎載入失敗，請重新整理頁面再試。'));
+          }
+          setEngine('busy', '正在載入轉檔引擎（約 31 MB，第一次需要一點時間）…');
+          var inst = new window.FFmpegWASM.FFmpeg();
+          inst.on('log', function (e) {
+            if (activeItem && e && e.message) {
+              activeItem.logLines.push(e.message);
+              if (activeItem.logLines.length > 400) activeItem.logLines.shift();
+              if (activeItem.probing) parseProbeLine(activeItem, e.message);
+            }
+          });
+          inst.on('progress', function (e) {
+            if (!activeItem || activeItem.probing || !e) return;
+            var ratio = e.progress;
+            if (typeof ratio !== 'number' || !isFinite(ratio)) return;
+            ratio = Math.min(1, Math.max(0, ratio));
+            activeItem.progress = ratio;
+            renderProgress(activeItem);
+          });
+          ffmpegLoading = inst.load({
+            coreURL: CORE_BASE + '/ffmpeg-core.js',
+            wasmURL: CORE_BASE + '/ffmpeg-core.wasm'
+          }).then(function () {
+            ffmpeg = inst;
+            ffmpegLoading = null;
+            setEngine('ready', '轉檔引擎已就緒，影片只在本機處理。');
+            return ffmpeg;
+          }).catch(function (err) {
+            ffmpegLoading = null;
+            setEngine('failed', '轉檔引擎載入失敗，請確認網路後重新整理頁面再試。');
+            throw err;
+          });
+          return ffmpegLoading;
+        }
+
+        function parseProbeLine(item, line) {
+          var v = /Stream #\d+:\d+.*?: Video: ([a-zA-Z0-9_]+)/.exec(line);
+          if (v && !item.vcodec) {
+            item.vcodec = v[1].toLowerCase();
+            var dim = /(\d{3,5})x(\d{3,5})/.exec(line);
+            if (dim) item.resolution = dim[1] + '×' + dim[2];
+          }
+          var a = /Stream #\d+:\d+.*?: Audio: ([a-zA-Z0-9_]+)/.exec(line);
+          if (a && !item.acodec) item.acodec = a[1].toLowerCase();
+          var d = /Duration: (\d+):(\d+):(\d+(?:\.\d+)?)/.exec(line);
+          if (d) item.duration = (+d[1]) * 3600 + (+d[2]) * 60 + parseFloat(d[3]);
+        }
+
+        // ---------- queue UI ----------
+        function addFiles(fileList) {
+          var added = 0;
+          for (var i = 0; i < fileList.length; i++) {
+            var f = fileList[i];
+            var item = {
+              id: nextId++,
+              file: f,
+              name: f.name,
+              outName: outputName(f.name),
+              status: 'waiting', // waiting|probing|converting|done|error|cancelled
+              mode: null, // copy|encode
+              progress: 0,
+              probing: false,
+              vcodec: null, acodec: null, resolution: null, duration: null,
+              logLines: [],
+              blob: null, url: null,
+              errorMsg: null,
+              startedAt: null,
+              els: null
+            };
+            items.push(item);
+            buildCard(item);
+            added++;
+          }
+          if (added) {
+            emptyEl.style.display = 'none';
+            processQueue();
+          }
+        }
+
+        function buildCard(item) {
+          var card = document.createElement('article');
+          card.className = 'item';
+
+          var name = document.createElement('p');
+          name.className = 'name';
+          name.textContent = item.name;
+
+          var meta = document.createElement('p');
+          meta.className = 'meta';
+          meta.textContent = fmtSize(item.file.size);
+
+          var status = document.createElement('p');
+          status.className = 'status';
+          status.textContent = '排隊中…';
+
+          var bar = document.createElement('div');
+          bar.className = 'bar';
+          var fill = document.createElement('i');
+          bar.appendChild(fill);
+
+          var previewSlot = document.createElement('div');
+          var actions = document.createElement('div');
+          actions.className = 'actions';
+
+          card.appendChild(name);
+          card.appendChild(meta);
+          card.appendChild(status);
+          card.appendChild(bar);
+          card.appendChild(previewSlot);
+          card.appendChild(actions);
+          queueEl.appendChild(card);
+
+          item.els = { card: card, meta: meta, status: status, bar: bar, fill: fill, previewSlot: previewSlot, actions: actions };
+          renderActions(item);
+        }
+
+        function setStatus(item, text, cls) {
+          item.els.status.textContent = text;
+          item.els.status.className = 'status' + (cls ? ' ' + cls : '');
+        }
+
+        function renderMeta(item) {
+          var parts = [fmtSize(item.file.size)];
+          if (item.resolution) parts.push(item.resolution);
+          if (item.duration) parts.push('長度 ' + fmtClock(item.duration));
+          if (item.vcodec) parts.push('影像 ' + item.vcodec.toUpperCase() + (item.acodec ? '／聲音 ' + item.acodec.toUpperCase() : '／無聲音'));
+          item.els.meta.textContent = parts.join('・');
+        }
+
+        function renderProgress(item) {
+          var pct = Math.round(item.progress * 100);
+          item.els.fill.style.width = pct + '%';
+          var text = (item.mode === 'copy' ? '快速複製中…' : '重新編碼 H.264 中…') + ' ' + pct + '%';
+          if (item.startedAt && item.progress > 0.03 && item.progress < 1) {
+            var elapsed = (Date.now() - item.startedAt) / 1000;
+            var eta = elapsed / item.progress - elapsed;
+            if (isFinite(eta) && eta > 2) text += '，約剩 ' + fmtClock(eta);
+          }
+          setStatus(item, text);
+        }
+
+        function makeBtn(label, cls, onClick) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn' + (cls ? ' ' + cls : '');
+          b.textContent = label;
+          b.addEventListener('click', onClick);
+          return b;
+        }
+
+        function renderActions(item) {
+          var actions = item.els.actions;
+          actions.innerHTML = '';
+
+          if (item.status === 'done' && item.url) {
+            var dl = document.createElement('a');
+            dl.className = 'btn';
+            dl.href = item.url;
+            dl.download = item.outName;
+            dl.textContent = '下載 MP4（' + fmtSize(item.blob.size) + '）';
+            actions.appendChild(dl);
+
+            if (navigator.canShare && window.File) {
+              try {
+                var shareFile = new File([item.blob], item.outName, { type: 'video/mp4' });
+                if (navigator.canShare({ files: [shareFile] })) {
+                  actions.appendChild(makeBtn('分享／儲存', 'secondary', function () {
+                    navigator.share({ files: [shareFile] }).catch(function () {});
+                  }));
+                }
+              } catch (e) { /* share unsupported */ }
+            }
+            actions.appendChild(makeBtn('移除', 'danger', function () { removeItem(item); }));
+          } else if (item.status === 'converting' || item.status === 'probing') {
+            actions.appendChild(makeBtn('取消這個', 'danger', function () { cancelActive(item); }));
+          } else if (item.status === 'error' || item.status === 'cancelled') {
+            actions.appendChild(makeBtn('再試一次', '', function () {
+              item.status = 'waiting';
+              item.errorMsg = null;
+              setStatus(item, '排隊中…');
+              renderActions(item);
+              processQueue();
+            }));
+            actions.appendChild(makeBtn('移除', 'danger', function () { removeItem(item); }));
+          } else {
+            actions.appendChild(makeBtn('移除', 'danger', function () { removeItem(item); }));
+          }
+          updateClearBtn();
+        }
+
+        function updateClearBtn() {
+          var anyDone = items.some(function (i) { return i.status === 'done'; });
+          clearDoneBtn.disabled = !anyDone;
+        }
+
+        function removeItem(item) {
+          if (item.url) URL.revokeObjectURL(item.url);
+          items = items.filter(function (i) { return i !== item; });
+          item.els.card.remove();
+          if (!items.length) emptyEl.style.display = '';
+          updateClearBtn();
+        }
+
+        function cancelActive(item) {
+          if (activeItem !== item) return;
+          item.cancelled = true;
+          if (ffmpeg) {
+            try { ffmpeg.terminate(); } catch (e) {}
+            ffmpeg = null;
+            ffmpegLoading = null;
+            setEngine('', '已取消，轉檔引擎會在下一個檔案時重新載入。');
+          }
+        }
+
+        // ---------- conversion ----------
+        function processQueue() {
+          if (processing) return;
+          var next = items.filter(function (i) { return i.status === 'waiting'; })[0];
+          if (!next) return;
+          processing = true;
+          convertItem(next).then(function () {
+            processing = false;
+            activeItem = null;
+            processQueue();
+          });
+        }
+
+        function convertItem(item) {
+          activeItem = item;
+          item.cancelled = false;
+          item.logLines = [];
+          item.vcodec = null; item.acodec = null; item.resolution = null; item.duration = null;
+          item.progress = 0;
+          item.els.bar.className = 'bar on indeterminate';
+          item.els.fill.style.width = '';
+          item.status = 'probing';
+          setStatus(item, '準備中…');
+          renderActions(item);
+
+          var inName = 'input-' + item.id + '.' + extOf(item.name);
+          var outName = 'output-' + item.id + '.mp4';
+          var ff = null;
+
+          return loadEngine().then(function (inst) {
+            ff = inst;
+            setStatus(item, '讀取影片資訊…');
+            return item.file.arrayBuffer();
+          }).then(function (buf) {
+            return ff.writeFile(inName, new Uint8Array(buf));
+          }).then(function () {
+            item.probing = true;
+            return ff.exec(['-hide_banner', '-i', inName]).catch(function () { return 1; });
+          }).then(function () {
+            item.probing = false;
+            renderMeta(item);
+            if (!item.vcodec) {
+              throw new Error('讀不到影片內容，這個檔案可能已損壞，或不是支援的格式。');
+            }
+            var canCopy = item.vcodec === 'h264' && (!item.acodec || item.acodec === 'aac');
+            item.mode = canCopy ? 'copy' : 'encode';
+            item.status = 'converting';
+            item.startedAt = Date.now();
+            item.progress = 0;
+            item.els.bar.className = 'bar on';
+            renderProgress(item);
+            renderActions(item);
+            return runConversion(ff, item, inName, outName, item.mode);
+          }).then(function (code) {
+            if (code !== 0 && item.mode === 'copy') {
+              // Copy failed (odd stream layout etc.) — fall back to re-encode.
+              item.mode = 'encode';
+              item.progress = 0;
+              item.startedAt = Date.now();
+              setStatus(item, '快速複製失敗，改用重新編碼…');
+              return runConversion(ff, item, inName, outName, 'encode');
+            }
+            return code;
+          }).then(function (code) {
+            if (code !== 0) throw new Error('轉換失敗（代碼 ' + code + '）。');
+            return ff.readFile(outName);
+          }).then(function (data) {
+            if (!data || !data.length) throw new Error('轉換結果是空的，請再試一次。');
+            item.blob = new Blob([data.buffer], { type: 'video/mp4' });
+            item.url = URL.createObjectURL(item.blob);
+            item.status = 'done';
+            item.progress = 1;
+            item.els.bar.className = 'bar';
+            var how = item.mode === 'copy' ? '快速複製完成' : '重新編碼完成';
+            setStatus(item, '完成（' + how + '），可以預覽或下載。', 'ok');
+
+            var video = document.createElement('video');
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = 'metadata';
+            video.src = item.url;
+            item.els.previewSlot.innerHTML = '';
+            item.els.previewSlot.appendChild(video);
+            renderActions(item);
+          }).catch(function (err) {
+            item.probing = false;
+            item.els.bar.className = 'bar';
+            if (item.cancelled) {
+              item.status = 'cancelled';
+              setStatus(item, '已取消。');
+            } else {
+              item.status = 'error';
+              var msg = (err && err.message) ? err.message : '轉換失敗，請再試一次。';
+              if (/memory|allocation|abort/i.test(msg)) {
+                msg = '記憶體不足，這個檔案可能太大。請切成較短的片段再轉。';
+              }
+              item.errorMsg = msg;
+              setStatus(item, msg, 'err');
+              if (item.logLines.length) {
+                var det = document.createElement('details');
+                det.className = 'details';
+                var sum = document.createElement('summary');
+                sum.textContent = '技術訊息';
+                var pre = document.createElement('pre');
+                pre.textContent = item.logLines.slice(-25).join('\n');
+                det.appendChild(sum);
+                det.appendChild(pre);
+                item.els.previewSlot.innerHTML = '';
+                item.els.previewSlot.appendChild(det);
+              }
+            }
+            renderActions(item);
+          }).then(function () {
+            // Best-effort cleanup of the in-memory filesystem.
+            if (ff && ffmpeg === ff && ff.loaded) {
+              ff.deleteFile(inName).catch(function () {});
+              ff.deleteFile(outName).catch(function () {});
+            }
+          });
+        }
+
+        function runConversion(ff, item, inName, outName, mode) {
+          var args;
+          if (mode === 'copy') {
+            args = ['-hide_banner', '-y', '-i', inName,
+              '-map', '0:v:0', '-map', '0:a?',
+              '-c', 'copy',
+              '-movflags', '+faststart',
+              outName];
+          } else {
+            var preset = speed === 'quality' ? 'veryfast' : 'ultrafast';
+            var crf = speed === 'quality' ? '20' : '23';
+            args = ['-hide_banner', '-y', '-i', inName,
+              '-map', '0:v:0', '-map', '0:a?',
+              '-c:v', 'libx264', '-preset', preset, '-crf', crf,
+              '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+              '-c:a', 'aac', '-b:a', '128k', '-ar', '48000',
+              '-movflags', '+faststart',
+              outName];
+          }
+          return ff.exec(args);
+        }
+
+        // ---------- events ----------
+        dropEl.addEventListener('click', function () { pickerEl.click(); });
+        pickerEl.addEventListener('change', function () {
+          if (pickerEl.files && pickerEl.files.length) addFiles(pickerEl.files);
+          pickerEl.value = '';
+        });
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          dropEl.addEventListener(ev, function (e) {
+            e.preventDefault();
+            dropEl.classList.add('dragging');
+          });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          dropEl.addEventListener(ev, function (e) {
+            e.preventDefault();
+            dropEl.classList.remove('dragging');
+          });
+        });
+        dropEl.addEventListener('drop', function (e) {
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+            addFiles(e.dataTransfer.files);
+          }
+        });
+        // Prevent the browser navigating away when a file is dropped elsewhere.
+        window.addEventListener('dragover', function (e) { e.preventDefault(); });
+        window.addEventListener('drop', function (e) { e.preventDefault(); });
+
+        function setSpeed(value) {
+          speed = value;
+          speedFastBtn.setAttribute('aria-pressed', value === 'fast' ? 'true' : 'false');
+          speedQualityBtn.setAttribute('aria-pressed', value === 'quality' ? 'true' : 'false');
+        }
+        speedFastBtn.addEventListener('click', function () { setSpeed('fast'); });
+        speedQualityBtn.addEventListener('click', function () { setSpeed('quality'); });
+
+        clearDoneBtn.addEventListener('click', function () {
+          items.filter(function (i) { return i.status === 'done'; }).forEach(removeItem);
+        });
+      })();
+    </script>
+  <p style="text-align:center;color:#888;font-size:12px;margin:24px 0">v1.0.0</p>
+</body>
+</html>
